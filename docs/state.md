@@ -7,15 +7,20 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
-- TODO: what is being worked on right now, one line each.
+- Wireframes: done, all 31 pages (docs/pages.md, docs/mockups/).
+- Next, due 2026-12-17: Login, Dashboard, Suppliers – list, Supplier – form,
+  built in Vue. The Vue + Vite project is not created yet.
 
 ## Open questions
 
-- TODO: questions that block or shape the work, with who can answer them.
+- Backend and database: not chosen. Owner decides.
+- Test tools: not chosen (docs/testing.md). Owner decides.
+- Which role may see and do what, especially in Sales (customers, sales
+  orders, customer invoices) and Reports. Owner decides; write it in a spec.
 
 ## Rejected proposals
 
 Things the agent proposed and you refused. Writing them here stops the same
 proposal from coming back in the next session.
 
-- TODO: YYYY-MM-DD: the proposal, and why it was refused.
+- None yet.

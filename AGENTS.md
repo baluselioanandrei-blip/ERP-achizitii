@@ -1,13 +1,20 @@
-# TODO: project name
+# ERP Achiziții
 
-TODO: one or two sentences. What the project is and who uses it.
+A web ERP for small companies: purchasing (suppliers, purchase requests with
+approval, purchase orders, goods receipts, supplier invoices) and sales
+(customers, sales orders, customer invoices). SaaS: a company registers, its
+Admin invites users with a role (Requester, Approver, Purchasing, Accountant,
+Admin). The UI is in English. No application code yet.
 
 ## Non-standard
-- TODO: only what an agent could not guess, for example "everything runs in
-  Docker" or "Yarn 4 with node_modules". Delete this section if there is nothing.
+- Everything runs in Docker: one `app` service in compose.yaml (Node 24).
+  Run node and yarn through `docker compose exec app ...`, not on the host.
+- Yarn 4 with node_modules (`nodeLinker: node-modules`), not npm, not PnP.
+- The dev server must listen on 0.0.0.0, port 5173, to be reachable from the host.
+- Work is committed directly to main; there are no pull requests.
 
 ## Structure
-TODO: folders, not files. Example: app/ front end · api/ server · database/ SQL
+docs/ project memory, specs and mockups · .docker/ dev image · bin/ checks
 
 ## Where to look
 - docs/state.md: first, in every session
@@ -16,7 +23,9 @@ TODO: folders, not files. Example: app/ front end · api/ server · database/ SQ
 - docs/testing.md: before you say something works
 - docs/architecture.md: before you add a module or change how parts connect
 - docs/conventions.md: before you write code or commit
-- docs/workflow.md: before you open a pull request or release
+- docs/workflow.md: before you commit or release
 - docs/decisions.md: before you reopen a decision
+- docs/pages.md: the list of pages and what each contains, before you build a page
+- docs/mockups/: Excalidraw wireframes of every page
 - docs/specs/: the spec, before you build anything
 - docs/ai-log.md: the human's own AI log; read it, never edit it
