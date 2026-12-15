@@ -12,7 +12,8 @@ All text shown in the application is in English.
 
 - Formatting basics come from .editorconfig: UTF-8, LF, 2-space indent,
   final newline.
-- Formatter and linter: not chosen yet; they come with the Vue project.
+- Vue components: Composition API only, as in the rule in AGENTS.md.
+- Formatter and linter: not chosen yet.
 
 ## Branches
 

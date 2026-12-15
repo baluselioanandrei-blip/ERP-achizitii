@@ -25,10 +25,21 @@ docker compose exec app sh
 The first command builds the image (.docker/Dockerfile) and starts the `app`
 container; the second opens a shell in it, in /app, which is the repository.
 
-There is no application yet, so there is nothing to start inside the
-container. When the Vue project exists, the dev server starts with
-`yarn dev --host 0.0.0.0` (or `host: true` in the Vite config) and opens at
-http://localhost:5173. Update this section then.
+Inside the container (prompt `/app $`):
+
+```
+yarn install
+yarn dev
+```
+
+`yarn install` is needed only after a fresh clone or when yarn.lock changed.
+`yarn dev` runs `vite --host` and the app opens at http://localhost:5173;
+`--host` makes Vite listen on 0.0.0.0, without it the host gets no answer.
+
+To build the version that gets published: `yarn build`, which writes dist/
+(not committed). `yarn preview` serves dist/ on the same port.
+
+Git runs on the host (prompt `PS D:\...>`), not in the container.
 
 ## Stop
 
@@ -38,4 +49,16 @@ docker compose down
 
 ## Common problems
 
-None recorded yet. Add each problem that actually happens, with its fix.
+Add each problem that actually happens, with its fix.
+
+**"Install @vitejs/plugin-vue to handle .vue files"** in the browser, although
+the package is installed (2026-12-15). The vite.config.js that was edited was
+the one in the scaffolded `vue-model/` folder, not the one in the repository
+root. Fix: add `vue()` to the plugins in the root vite.config.js, next to
+package.json; Vite reads only that file.
+
+**`rm -rf`: "A parameter cannot be found that matches parameter name 'rf'"**
+(2026-12-15). The Linux command was typed in PowerShell on the host
+(`PS D:\...>`) instead of the container (`/app $`). Fix: run it in
+`docker compose exec app sh`, or on the host use
+`Remove-Item -Recurse -Force <folder>`.

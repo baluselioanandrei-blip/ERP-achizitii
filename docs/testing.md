@@ -24,5 +24,6 @@ place at the end of bin/check, so one command still answers "is it green?".
 
 ## Project tests
 
-None yet: there is no code, and the test tools are not chosen (docs/state.md).
-Until then, check each behavior line of the spec by hand in the browser.
+None yet: the test tools are not chosen (docs/state.md). Until then,
+`yarn build` must pass in the container, and each behavior line of the spec
+is checked by hand in the browser, at 375 px and at 1280 px.

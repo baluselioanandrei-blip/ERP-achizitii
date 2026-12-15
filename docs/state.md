@@ -8,8 +8,11 @@ Update it at the end of a work session. Delete what is finished.
 ## In progress
 
 - Wireframes: done, all 31 pages (docs/pages.md, docs/mockups/).
+- Vite, Tailwind, Bootstrap Icons and Vue 3 are set up; src/App.vue is only
+  a test page.
 - Next, due 2026-12-17: Login, Dashboard, Suppliers – list, Supplier – form,
-  built in Vue. The Vue + Vite project is not created yet.
+  built in Vue, each with its route; at least 5 components with props and
+  emits; skills in .agents/skills/; publishing on GitHub Pages.
 
 ## Open questions
 

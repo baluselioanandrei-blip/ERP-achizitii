@@ -4,17 +4,21 @@ A web ERP for small companies: purchasing (suppliers, purchase requests with
 approval, purchase orders, goods receipts, supplier invoices) and sales
 (customers, sales orders, customer invoices). SaaS: a company registers, its
 Admin invites users with a role (Requester, Approver, Purchasing, Accountant,
-Admin). The UI is in English. No application code yet.
+Admin). The UI is in English. Front end only so far (Vue 3, Vite, Tailwind);
+no backend yet.
 
 ## Non-standard
 - Everything runs in Docker: one `app` service in compose.yaml (Node 24).
   Run node and yarn through `docker compose exec app ...`, not on the host.
 - Yarn 4 with node_modules (`nodeLinker: node-modules`), not npm, not PnP.
+- Vue 3 with the Composition API only: `<script setup>`, `ref()`, JavaScript
+  (no TypeScript), Tailwind classes. Never the Options API
+  (`export default { data() }`): vite.config.js turns it off (`optionsAPI: false`).
 - The dev server must listen on 0.0.0.0, port 5173, to be reachable from the host.
 - Work is committed directly to main; there are no pull requests.
 
 ## Structure
-docs/ project memory, specs and mockups · .docker/ dev image · bin/ checks
+src/ Vue app · docs/ project memory, specs and mockups · .docker/ dev image · bin/ checks
 
 ## Where to look
 - docs/state.md: first, in every session

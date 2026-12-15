@@ -3,13 +3,13 @@
 How the main parts connect. Read this before adding a module or changing how
 parts talk to each other. Describe the shape, not every file.
 
-No code exists yet. This page describes what is planned; update it when the
-first code lands.
-
 ## Parts
 
-- Frontend: a Vue single-page app built with Vite, served by the dev server
-  on port 5173 inside the `app` container. Pages are listed in docs/pages.md.
+- Frontend: a Vue 3 single-page app built with Vite, served by the dev server
+  on port 5173 inside the `app` container. index.html holds only
+  `<div id="app">`; src/main.js imports the CSS (src/style.css with Tailwind
+  and the `@theme` colours, Bootstrap Icons) and mounts src/App.vue there.
+  App.vue is still a test page; the pages to build are listed in docs/pages.md.
 - Backend and database: not chosen yet (see docs/state.md).
 
 ## How they connect
