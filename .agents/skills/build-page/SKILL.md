@@ -11,7 +11,7 @@ the work.** Folders and names are in docs/conventions.md ("Folders in src/").
 Copy this checklist into your reply and tick it as you go:
 
 - [ ] 1. Read the three sources: the page's row in docs/pages.md, its frame
-     in docs/mockups/ERP mockups.excalidraw (the file is JSON: search
+     in docs/mockups/SupplyMe mockups.excalidraw (the file is JSON: search
      for the frame name, e.g. "07 Suppliers – list", and read the texts
      inside it) and its spec in docs/specs/.
      No spec → stop and propose the write-spec skill.

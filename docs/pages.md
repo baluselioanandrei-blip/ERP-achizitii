@@ -4,7 +4,7 @@ The list of the application's pages, as drawn in the wireframes. Read this
 before building a page; the drawing itself is in docs/mockups/.
 
 > **State (2026-12-16):** 35 pages are drawn in
-> `docs/mockups/ERP mockups.excalidraw`, one frame each (`01 Login` …
+> `docs/mockups/SupplyMe mockups.excalidraw`, one frame each (`01 Login` …
 > `35 Loading state`), laid out in 4 columns. Buttons and the menu are linked:
 > in view mode (Alt+R) a click moves from one page to another.
 > The login page is also in `docs/mockups/Login page.excalidraw`, with its

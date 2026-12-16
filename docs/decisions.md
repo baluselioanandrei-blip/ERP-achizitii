@@ -15,6 +15,15 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-16: the app is called SupplyMe
+Decision: the app is named SupplyMe, subtitle "purchasing for hotels and
+restaurants", in the sidebar logo, the browser tab title, the mockups
+(renamed docs/mockups/SupplyMe mockups.excalidraw) and the docs.
+Why: the owner's choice. Cost: the login keys in the browser storage were
+renamed (supplyme.*), so anyone logged in must log in again.
+The GitHub repository and the Pages address keep the name ERP-achizitii.
+Rejected: none recorded.
+
 ## 2026-12-16: "business" instead of "company"
 Decision: the app, the mockups and the docs say "business" where they said
 "company" (Register business, Create business account, Business name).

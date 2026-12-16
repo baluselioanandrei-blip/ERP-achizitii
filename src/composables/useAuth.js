@@ -8,8 +8,8 @@
 import { ref } from 'vue'
 import { users } from '../data/users.js'
 
-const SESSION_KEY = 'erp.session'
-const FAILURES_KEY = 'erp.failedLogins'
+const SESSION_KEY = 'supplyme.session'
+const FAILURES_KEY = 'supplyme.failedLogins'
 export const MAX_FAILED_ATTEMPTS = 5
 
 function readSession() {

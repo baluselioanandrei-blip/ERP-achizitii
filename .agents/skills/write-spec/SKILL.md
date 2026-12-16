@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: Writes the spec of one page of the ERP in docs/specs/, from docs/specs/TEMPLATE.md, by asking the owner questions first. Use before building a page that has no spec, or when the owner asks for a spec.
+description: Writes the spec of one page of the app in docs/specs/, from docs/specs/TEMPLATE.md, by asking the owner questions first. Use before building a page that has no spec, or when the owner asks for a spec.
 ---
 
 # Write a spec
@@ -11,7 +11,7 @@ down.** A spec is the owner's decision: never invent a business rule.
 Copy this checklist into your reply and tick it as you go:
 
 - [ ] 1. Read: the page's row in docs/pages.md, its frame in
-         docs/mockups/ERP mockups.excalidraw (texts inside the frame),
+         docs/mockups/SupplyMe mockups.excalidraw (texts inside the frame),
          docs/specs/TEMPLATE.md, and the document flows in
          docs/architecture.md. Is there already a spec for it? → update
          that one instead.

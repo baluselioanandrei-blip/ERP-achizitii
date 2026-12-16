@@ -53,7 +53,7 @@ router.beforeEach((to) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} · ERP Achiziții` : 'ERP Achiziții'
+  document.title = to.meta.title ? `${to.meta.title} · SupplyMe` : 'SupplyMe'
 })
 
 export default router
