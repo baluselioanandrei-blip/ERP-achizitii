@@ -13,7 +13,7 @@ Update it at the end of a work session. Delete what is finished.
 - Vite, Tailwind, Bootstrap Icons and Vue 3 are set up; src/App.vue is only
   a test page.
 - Skills in .agents/skills/: deploy-pages, new-component, build-page,
-  write-spec, session-end. Folder layout in docs/conventions.md.
+  write-spec, session-end, commit. Folder layout in docs/conventions.md.
 - Next, due 2026-12-17: Login, Dashboard, Suppliers – list, Supplier – form,
   built in Vue, each with its route and its spec in docs/specs/; at least
   5 components with props and emits; publishing on GitHub Pages.

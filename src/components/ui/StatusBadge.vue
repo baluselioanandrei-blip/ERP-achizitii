@@ -1,6 +1,7 @@
 <!--
   A coloured label for a document status.
-  Props: status (String, required: e.g. 'Pending', 'Approved', 'Rejected')
+  Props: status (String, required: e.g. 'Pending', 'Approved', 'Rejected',
+         'Active', 'Inactive'; an unknown one is grey)
   Emits: none
   Slots: none
 -->
@@ -13,6 +14,7 @@ const props = defineProps({
 
 const colours = {
   Pending: 'border-amber-500 bg-amber-50 text-amber-800',
+  Active: 'border-brand bg-brand-light text-brand-dark',
   Approved: 'border-brand bg-brand-light text-brand-dark',
   Received: 'border-brand bg-brand-light text-brand-dark',
   Paid: 'border-brand bg-brand-light text-brand-dark',

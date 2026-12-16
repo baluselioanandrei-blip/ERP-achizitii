@@ -3,7 +3,9 @@
   Props: label (String, required: shown on the button, e.g. 'Locations'),
          options (Array of { value, label }, required),
          modelValue (Array of values, required: the ticked ones),
-         allLabel (String, default 'All': the button text and the "tick all" item)
+         allLabel (String, default 'All': the button text and the "tick all" item),
+         emptyMeansAll (Boolean, default false: nothing ticked means all, as in
+         a filter; then the "All" item unticks everything)
   Emits: update:modelValue (Array of values)
   Slots: none
 -->
@@ -15,6 +17,7 @@ const props = defineProps({
   options: { type: Array, required: true },
   modelValue: { type: Array, required: true },
   allLabel: { type: String, default: 'All' },
+  emptyMeansAll: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -23,7 +26,7 @@ const id = useId()
 
 const summary = computed(() => {
   if (props.modelValue.length === props.options.length) return props.allLabel
-  if (props.modelValue.length === 0) return 'None'
+  if (props.modelValue.length === 0) return props.emptyMeansAll ? props.allLabel : 'None'
   if (props.modelValue.length === 1) return props.options.find((o) => o.value === props.modelValue[0]).label
   return `${props.modelValue.length} selected`
 })
@@ -35,7 +38,7 @@ function toggle(value, checked) {
 }
 
 function selectAll() {
-  emit('update:modelValue', props.options.map((o) => o.value))
+  emit('update:modelValue', props.emptyMeansAll ? [] : props.options.map((o) => o.value))
 }
 
 function onFocusOut(event) {
@@ -47,7 +50,7 @@ function onFocusOut(event) {
   <div class="relative" @focusout="onFocusOut" @keydown.esc="open = false">
     <button
       type="button"
-      class="flex w-full items-center justify-between gap-2 rounded-lg border border-gray-800 bg-white px-3 py-2 text-left text-gray-900 focus-visible:outline-2 focus-visible:outline-brand"
+      class="flex w-full items-center justify-between gap-2 rounded-lg border border-gray-800 bg-white px-3 py-2.5 text-left text-gray-900 focus-visible:outline-2 focus-visible:outline-brand"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="id"
       @click="open = !open"

@@ -11,9 +11,12 @@ const NotBuilt = () => import('../views/NotBuiltView.vue')
 // A page with a route but no view yet, shown inside the app frame.
 const notBuilt = (path, title) => ({ path, component: NotBuilt, props: { title, inApp: true }, meta: { title } })
 
-const built = ['/dashboard']
+const built = ['/dashboard', '/suppliers']
 const placeholders = [
   ...menu.flatMap((s) => s.items).filter((i) => !built.includes(i.to)).map((i) => notBuilt(i.to, i.label)),
+  notBuilt('/suppliers/new', 'Add supplier'),
+  notBuilt('/suppliers/:id', 'Supplier'),
+  notBuilt('/suppliers/:id/edit', 'Edit supplier'),
   notBuilt('/purchase-requests/:id', 'Purchase request'),
   notBuilt('/goods-receipts/new', 'New goods receipt'),
   notBuilt('/profile', 'My profile'),
@@ -40,6 +43,11 @@ const routes = [
     children: [
       { path: '', redirect: '/dashboard' },
       { path: 'dashboard', component: () => import('../views/DashboardView.vue'), meta: { title: 'Dashboard' } },
+      {
+        path: 'suppliers',
+        component: () => import('../views/purchasing/SuppliersListView.vue'),
+        meta: { title: 'Suppliers' },
+      },
       ...placeholders,
     ],
   },
