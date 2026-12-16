@@ -1,8 +1,8 @@
 # Form page rules
 
-For the form pages: Supplier, Purchase request, Purchase order, Goods
-receipt (NIR), Supplier invoice, Customer, Sales order, Customer invoice,
-Invite user, and the authentication forms. Apply what the spec asks for;
+For the form pages: Supplier, Purchase request, Purchase order, Standing
+order, Goods receipt (NIR), Supplier invoice, Stock issue, Invite user, and
+the authentication forms. Apply what the spec asks for;
 this file gives the common shape.
 
 ## Shape

@@ -1,8 +1,8 @@
 # List page rules
 
-For the list pages: Suppliers, Purchase requests, Purchase orders, Goods
-receipts, Supplier invoices, Customers, Sales orders, Customer invoices,
-Users. Apply what the spec asks for; this file gives the common shape.
+For the list pages: Suppliers, Supplier products, Purchase requests,
+Purchase orders, Standing orders, Goods receipts, Supplier invoices, Stock,
+Stock issues, Equipment & furniture, Locations, Users. Apply what the spec asks for; this file gives the common shape.
 
 ## Shape
 

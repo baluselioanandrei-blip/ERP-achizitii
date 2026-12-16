@@ -7,7 +7,9 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
-- Wireframes: done, all 31 pages (docs/pages.md, docs/mockups/).
+- 2026-12-16: Sales dropped, the app is purchasing for HoReCa (a hotel first).
+  Mockups redrawn: 35 pages (docs/pages.md); rules in docs/architecture.md.
+- Specs: docs/specs/login.md is a draft, waiting for the owner's review.
 - Vite, Tailwind, Bootstrap Icons and Vue 3 are set up; src/App.vue is only
   a test page.
 - Skills in .agents/skills/: deploy-pages, new-component, build-page,
@@ -21,8 +23,11 @@ Update it at the end of a work session. Delete what is finished.
 
 - Backend and database: not chosen. Owner decides.
 - Test tools: not chosen (docs/testing.md). Owner decides.
-- Which role may see and do what, especially in Sales (customers, sales
-  orders, customer invoices) and Reports. Owner decides; write it in a spec.
+- Which role may see and do what, especially Inventory, Locations and
+  Reports. Owner decides; write it in a spec.
+- The demo user's role (user@example.com in docs/specs/login.md).
+- VAT: the mockups show 19%; Romania has used 21% (and 11% for food) since
+  August 2025. Owner decides what the app uses.
 
 ## Rejected proposals
 

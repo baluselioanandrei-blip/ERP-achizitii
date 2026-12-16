@@ -15,6 +15,16 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-16: purchasing only, for HoReCa
+Decision: Sales (customers, sales orders, customer invoices) is dropped; the
+app does purchasing and inventory for HoReCa businesses, starting with a hotel
+with a kitchen and a bar, food and non-food (furniture, equipment).
+Why: the owner's choice: a clearer niche with needs generic ERPs miss
+(standing orders, lot and expiry, stock counts against theft, staff meals).
+Cost: 7 pages removed and 11 added; the mockups were redrawn (35 pages).
+Rejected: keeping Sales for a general small-company ERP; several locations of
+different types from the start (later: the hotel comes first).
+
 ## 2026-12-11: hosting on GitHub Pages
 Decision: the application is hosted on GitHub Pages.
 Why: the owner's choice; the reason was not recorded. Cost: GitHub Pages

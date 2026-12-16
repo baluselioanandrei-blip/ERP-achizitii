@@ -21,6 +21,9 @@ Each rule has a reason; a rule without a reason gets ignored or misapplied.
 
 4. Never put secrets (passwords, API keys, tokens) in the repository or in a prompt.
    Why: what is committed or sent cannot be taken back.
+   Exception: the two demo accounts in docs/specs/login.md, allowed by the
+   owner on 2026-12-16 until there is a backend. Their passwords are public
+   and protect nothing.
 
 ## Rule format
 

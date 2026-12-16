@@ -31,7 +31,7 @@ src/data/                  fake data until there is a backend: suppliers.js
 
 - Component names: PascalCase, at least two words. Pages end in `View`.
 - Every component starts with a comment listing its props, emits and slots.
-- Areas: purchasing, sales, admin.
+- Areas: purchasing, inventory, admin.
 
 ## Branches
 
