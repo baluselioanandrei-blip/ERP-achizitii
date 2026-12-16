@@ -53,7 +53,7 @@ locations: Storeroom, Kitchen, Bar, Housekeeping, Maintenance.
 | # | Page | Contents |
 |---|---|---|
 | 7 | Suppliers – list | search, status and category filters, + Add supplier, table: Name, Tax ID, Category, Phone, Status, actions |
-| 8 | Supplier – form | Name, Tax ID, Address, City, County, Phone, Email, Contact person, Category (one), Delivery days, Order by, Currency (RON / EUR / USD), Active, Save/Cancel |
+| 8 | Supplier – form | Name, Tax ID, Address, City, County, Phone, Email, Contacts (name, role, phone, email; one or more), Category (one), Delivery days, Order by, Currency (RON / EUR / USD), Active, Save/Cancel |
 | 9 | Supplier – details | the supplier's data with category and delivery days; tabs: orders, invoices, receipts, products |
 | 10 | Supplier products | the supplier's catalog: Product, Unit (kg, l, piece, box, crate), Pack size, Price / unit, Status |
 | 11 | Purchase requests – list | status and location filters, table: No., Title, Requested by, Location, Date, Total, Status |

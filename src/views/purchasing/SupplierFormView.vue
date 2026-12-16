@@ -2,7 +2,7 @@
 // Page 08 Supplier – form, for Add supplier (/suppliers/new) and Edit supplier
 // (/suppliers/:id/edit). Spec: docs/specs/supplier-form.md.
 // Mockup: frame "08 Supplier - form".
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppBreadcrumb from '../../components/ui/AppBreadcrumb.vue'
 import AppInput from '../../components/ui/AppInput.vue'
@@ -12,7 +12,10 @@ import AppButton from '../../components/ui/AppButton.vue'
 import WeekdayPicker from '../../components/ui/WeekdayPicker.vue'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.vue'
 import LoadingSpinner from '../../components/ui/LoadingSpinner.vue'
+import SupplierContactRow from '../../components/purchasing/SupplierContactRow.vue'
 import {
+  contactRoles,
+  emptyContact,
   emptySupplier,
   fetchSuppliers,
   orderByDays,
@@ -38,8 +41,23 @@ const title = computed(() => (isEdit.value ? 'Edit supplier' : 'Add supplier'))
 const canEdit = computed(() => ['Admin', 'Purchasing'].includes(currentUser.value.role))
 const isAdmin = computed(() => currentUser.value.role === 'Admin')
 
-const form = reactive(emptySupplier())
+// The supplier's own fields. Its contacts are kept apart, in `contacts`.
+const fieldsOf = (supplier) => {
+  const fields = { ...supplier }
+  delete fields.contacts
+  return fields
+}
+const form = reactive(fieldsOf(emptySupplier()))
 const errors = reactive({ name: '', taxId: '', city: '', phone: '', email: '', category: '', currency: '' })
+
+// The contacts: a ref array, one row each, rendered with v-for and
+// :key="contact.id", so a row keeps its own inputs when another one is removed.
+const contacts = ref([])
+const contactErrors = ref({}) // by contact id: { name, phone, email }
+const contactsError = ref('') // "Add at least one contact"
+const removing = ref(null) // the contact waiting for an answer to "Remove this contact?"
+const rows = {} // the row components by contact id, to move the cursor
+const addButton = ref(null)
 const state = ref('loading') // 'loading' | 'ready' | 'not-found'
 const saving = ref(false)
 const confirmOpen = ref(false)
@@ -50,6 +68,8 @@ async function load() {
   if (!canEdit.value) return
   state.value = 'loading'
   Object.keys(errors).forEach((k) => (errors[k] = ''))
+  contactErrors.value = {}
+  contactsError.value = ''
   const all = await fetchSuppliers()
   const id = isEdit.value ? Number(route.params.id) : null
   const supplier = isEdit.value ? all.find((s) => s.id === id) : emptySupplier()
@@ -57,12 +77,15 @@ async function load() {
     state.value = 'not-found'
     return
   }
-  Object.assign(form, emptySupplier(), structuredClone(supplier))
+  Object.assign(form, fieldsOf(emptySupplier()), fieldsOf(structuredClone(supplier)))
+  contacts.value = isEdit.value ? structuredClone(supplier.contacts) : [emptyContact()]
   others = all.filter((s) => s.id !== id)
-  initial = JSON.stringify(form)
+  initial = snapshot()
   state.value = 'ready'
 }
 watch(() => route.fullPath, load, { immediate: true })
+
+const snapshot = () => JSON.stringify({ form, contacts: contacts.value })
 
 const isHome = computed(() => form.country === HOME_COUNTRY)
 const orderByOptions = orderByDays.map((o) => ({ value: String(o.value), label: o.label }))
@@ -95,15 +118,89 @@ function changeCountry(country) {
   if (form.taxId) validate('taxId')
 }
 
+// ---- contacts (spec, "Contacts") ----
+const REACH = 'Enter a phone or an email'
+const isBlank = (c) => !c.name.trim() && !c.phone.trim() && !c.email.trim()
+
+// The messages for one contact; "a phone or an email" is asked only on Save.
+function contactMessages(c, onSave) {
+  const m = { name: '', phone: '', email: '' }
+  if (!c.name.trim()) m.name = 'Contact name is required'
+  if (c.phone.trim() && !isPhone(c.phone)) m.phone = 'Enter a valid phone number'
+  if (c.email.trim() && !isEmail(c.email)) m.email = 'Enter a valid email'
+  if (onSave && !c.phone.trim() && !c.email.trim()) m.phone = REACH
+  return m
+}
+
+function errorsOf(c) {
+  contactErrors.value[c.id] ??= { name: '', phone: '', email: '' }
+  return contactErrors.value[c.id]
+}
+
+function blurContact(c, field) {
+  const e = errorsOf(c)
+  e[field] = contactMessages(c, e.phone === REACH)[field]
+}
+
+function changeContact(c, field, value) {
+  c[field] = value
+  const e = contactErrors.value[c.id]
+  if (!e) return
+  const m = contactMessages(c, e.phone === REACH)
+  for (const f of ['name', 'phone', 'email']) if (e[f]) e[f] = m[f] // only clears or updates a message shown
+}
+
+async function addContact() {
+  const contact = emptyContact()
+  contacts.value.push(contact)
+  contactsError.value = ''
+  await nextTick()
+  rows[contact.id].focus()
+}
+
+function askRemove(contact) {
+  if (isBlank(contact)) removeContact(contact)
+  else removing.value = contact
+}
+
+function removeContact(contact) {
+  contacts.value = contacts.value.filter((c) => c.id !== contact.id)
+  delete contactErrors.value[contact.id]
+  removing.value = null
+}
+
+function setRow(id, row) {
+  if (row) rows[id] = row
+  else delete rows[id]
+}
+
+function validateContacts() {
+  contactsError.value = contacts.value.length ? '' : 'Add at least one contact'
+  let valid = !contactsError.value
+  for (const c of contacts.value) {
+    const m = contactMessages(c, true)
+    contactErrors.value[c.id] = m
+    if (m.name || m.phone || m.email) valid = false
+  }
+  return valid
+}
+
+// The supplier's fields first, then the contacts, as on the page.
 function focusFirstError() {
   const field = order.find((f) => errors[f])
-  fields[field]?.focus()
+  if (field) return fields[field].focus()
+  for (const c of contacts.value) {
+    const bad = ['name', 'phone', 'email'].find((f) => contactErrors.value[c.id]?.[f])
+    if (bad) return rows[c.id].focusField(bad)
+  }
+  if (contactsError.value) addButton.value.$el.focus()
 }
 
 // ---- saving and leaving ----
 async function save() {
-  const valid = order.map(validate).every(Boolean)
-  if (!valid) return focusFirstError()
+  const fieldsValid = order.map(validate).every(Boolean)
+  const contactsValid = validateContacts()
+  if (!fieldsValid || !contactsValid) return focusFirstError()
 
   const taxId = normalizeTaxId(form.taxId)
   const key = taxIdKey(taxId, form.country)
@@ -113,14 +210,14 @@ async function save() {
   }
 
   saving.value = true
-  const trimmed = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]))
-  await saveSupplier({ ...trimmed, taxId })
+  const trimmed = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]))
+  await saveSupplier({ ...trimmed(form), taxId, contacts: contacts.value.map(trimmed) })
   flash('Supplier saved')
   router.push('/suppliers')
 }
 
 function cancel() {
-  if (JSON.stringify(form) === initial) router.push('/suppliers')
+  if (snapshot() === initial) router.push('/suppliers')
   else confirmOpen.value = true
 }
 
@@ -210,7 +307,6 @@ function discard() {
           @blur="validate('email')"
         />
 
-        <AppInput v-model="form.contactPerson" label="Contact person" placeholder="Full name" />
         <AppSelect
           :ref="(el) => (fields.category = el)"
           label="Category"
@@ -222,34 +318,31 @@ function discard() {
           @update:model-value="update('category', $event)"
           @blur="validate('category')"
         />
+        <AppSelect
+          :ref="(el) => (fields.currency = el)"
+          label="Currency"
+          required
+          :options="supplierCurrencies"
+          :model-value="form.currency"
+          :error="errors.currency"
+          @update:model-value="update('currency', $event)"
+        />
 
         <WeekdayPicker v-model="form.deliveryDays" label="Delivery days" :days="weekdays" />
-        <div class="flex flex-col gap-4 sm:flex-row">
-          <fieldset class="sm:flex-1">
-            <legend class="mb-1 block text-sm font-medium text-gray-800">Order by</legend>
-            <div class="flex gap-2">
-              <AppInput v-model="form.orderByTime" class="w-32 shrink-0" label="Order by time" label-hidden type="time" />
-              <AppSelect
-                class="min-w-0 flex-1"
-                label="Order by day"
-                hide-label
-                :options="orderByOptions"
-                :model-value="String(form.orderByDaysBefore)"
-                @update:model-value="form.orderByDaysBefore = Number($event)"
-              />
-            </div>
-          </fieldset>
-          <AppSelect
-            :ref="(el) => (fields.currency = el)"
-            class="sm:w-36"
-            label="Currency"
-            required
-            :options="supplierCurrencies"
-            :model-value="form.currency"
-            :error="errors.currency"
-            @update:model-value="update('currency', $event)"
-          />
-        </div>
+        <fieldset>
+          <legend class="mb-1 block text-sm font-medium text-gray-800">Order by</legend>
+          <div class="flex gap-2">
+            <AppInput v-model="form.orderByTime" class="w-32 shrink-0" label="Order by time" label-hidden type="time" />
+            <AppSelect
+              class="min-w-0 flex-1"
+              label="Order by day"
+              hide-label
+              :options="orderByOptions"
+              :model-value="String(form.orderByDaysBefore)"
+              @update:model-value="form.orderByDaysBefore = Number($event)"
+            />
+          </div>
+        </fieldset>
 
         <AppCheckbox
           v-model="form.active"
@@ -259,6 +352,31 @@ function discard() {
           :hint="isAdmin ? '' : 'Only the Admin can mark a supplier active or inactive'"
         />
       </div>
+
+      <section class="mt-6" aria-labelledby="contacts-title">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 id="contacts-title" class="text-sm font-medium text-gray-800">Contacts<span aria-hidden="true"> *</span></h2>
+          <p class="text-sm text-gray-500">At least one; each needs a name and a phone or an email.</p>
+        </div>
+        <p v-if="contactsError" class="mt-1 text-sm text-red-600">{{ contactsError }}</p>
+        <div class="mt-2 space-y-3">
+          <SupplierContactRow
+            v-for="(contact, i) in contacts"
+            :key="contact.id"
+            :ref="(row) => setRow(contact.id, row)"
+            :contact="contact"
+            :number="i + 1"
+            :roles="contactRoles"
+            :errors="contactErrors[contact.id]"
+            @change="(field, value) => changeContact(contact, field, value)"
+            @blur="(field) => blurContact(contact, field)"
+            @remove="askRemove(contact)"
+          />
+        </div>
+        <AppButton ref="addButton" variant="secondary" class="mt-3" @click="addContact">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i> Add contact
+        </AppButton>
+      </section>
 
       <div class="mt-6 flex flex-col gap-4 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p class="text-sm text-gray-500">* Required fields</p>
@@ -277,6 +395,15 @@ function discard() {
       cancel-label="Keep editing"
       @confirm="discard"
       @cancel="confirmOpen = false"
+    />
+    <ConfirmDialog
+      :open="removing !== null"
+      title="Remove this contact?"
+      :message="`${removing?.name.trim() || 'This contact'} will be removed from this supplier.`"
+      confirm-label="Remove"
+      cancel-label="Keep"
+      @confirm="removeContact(removing)"
+      @cancel="removing = null"
     />
   </div>
 </template>

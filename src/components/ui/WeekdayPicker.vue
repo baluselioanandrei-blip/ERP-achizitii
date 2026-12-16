@@ -24,12 +24,12 @@ function toggle(day) {
 <template>
   <fieldset>
     <legend class="mb-1 block text-sm font-medium text-gray-800">{{ label }}</legend>
-    <div class="flex flex-wrap gap-2">
+    <div class="flex flex-wrap gap-1.5">
       <button
         v-for="day in days"
         :key="day"
         type="button"
-        class="min-w-14 rounded-lg border px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        class="min-w-12 rounded-lg border px-2.5 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         :class="modelValue.includes(day) ? 'border-brand bg-brand-light text-brand-dark' : 'border-gray-800 bg-white text-gray-900 hover:bg-gray-50'"
         :aria-pressed="modelValue.includes(day) ? 'true' : 'false'"
         @click="toggle(day)"

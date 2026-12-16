@@ -5,8 +5,8 @@ Status: draft · Owner: Andrei
 ## Goal
 
 The Admin and Purchasing add a new supplier, or change one, with the data the
-orders need later: tax ID, contact, category, delivery days, the time to order
-by and the currency. The same form serves Add supplier and Edit supplier.
+orders need later: tax ID, the people to talk to, category, delivery days, the
+time to order by and the currency. The same form serves Add supplier and Edit supplier.
 
 ## Out of scope
 
@@ -31,7 +31,8 @@ by and the currency. The same form serves Add supplier and Edit supplier.
       Suppliers list, then I see /suppliers/new with the title "Add supplier",
       the path "Suppliers / Add supplier" and empty fields.
 - [x] Given a new supplier, then Country shows Romania, Currency shows RON,
-      Order by shows "the day before", and "Active supplier" is ticked.
+      Order by shows "the day before", "Active supplier" is ticked, and
+      Contacts has one empty row.
 - [x] When I click "Suppliers" in the path, then I go back to the list.
 - [x] Given I logged in as the Admin, when I click ✏ on a supplier in the
       list, then I see /suppliers/<id>/edit with the title "Edit supplier",
@@ -43,8 +44,9 @@ by and the currency. The same form serves Add supplier and Edit supplier.
       or edit suppliers" and a link back to the Suppliers list, and no form.
 
 ### Fields
-- [x] Given the form, then Name, Tax ID (CUI), City, Category and Currency
-      are marked with * and "* Required fields" is shown under the form.
+- [x] Given the form, then Name, Tax ID (CUI), City, Category, Currency and
+      Contacts are marked with * and "* Required fields" is shown under the
+      form.
 - [x] Given Country is Romania, then I see County as a list of the 41
       counties and București; when I choose another country, then County is
       replaced by "Region", a free text field, and what I had chosen in County
@@ -56,6 +58,22 @@ by and the currency. The same form serves Add supplier and Edit supplier.
       can be on.
 - [x] Given Order by, then I can enter a time (e.g. 14:00) and choose "the
       same day", "the day before" or "2 days before"; both may stay empty.
+
+### Contacts
+- [x] Given the form, then there is no single "Contact person" field but a
+      Contacts list; each row has Name, Role, Phone, Email and a trash button.
+- [x] Given a contact row, then Role is a list of Sales, Accounting, Delivery
+      and Other, and a new row starts on Sales.
+- [x] When I click "Add contact", then an empty row is added at the end of the
+      list and the cursor goes to its Name.
+- [x] Given a row with nothing typed in Name, Phone or Email, when I click its
+      trash button, then the row is removed at once, without a question.
+- [x] Given a row with something typed in it, when I click its trash button,
+      then I see "Remove this contact?" with "Remove" and "Keep"; "Remove"
+      removes only that row, "Keep" closes the question and keeps the row as
+      it was.
+- [x] Given I edit a supplier, then I see its saved contacts, in the order
+      they were saved.
 
 ### Checking what I typed
 - [x] When I leave a required field empty and move to the next one, then I
@@ -76,9 +94,19 @@ by and the currency. The same form serves Add supplier and Edit supplier.
       number".
 - [x] When I enter an email that is not valid (e.g. "office@"), then I see
       "Enter a valid email".
-- [x] Given some fields are wrong, when I click "Save supplier", then every
-      wrong field shows its message, the cursor goes to the first one, and
-      nothing is saved.
+- [x] Given there is no contact row, when I click "Save supplier", then I see
+      "Add at least one contact" and nothing is saved.
+- [x] Given a contact without a name, when I leave its Name or click "Save
+      supplier", then I see "Contact name is required" under it.
+- [x] Given a contact with neither a phone nor an email, when I click "Save
+      supplier", then I see "Enter a phone or an email" under its Phone; it
+      goes away as soon as I type one of them.
+- [x] Given a contact's phone or email in the wrong format, when I leave the
+      field, then I see "Enter a valid phone number" or "Enter a valid email",
+      with the same rules as the supplier's own phone and email.
+- [x] Given some fields are wrong, supplier fields or contacts, when I click
+      "Save supplier", then every wrong field shows its message, the cursor
+      goes to the first one, and nothing is saved.
 
 ### Active
 - [x] Given I logged in as the Admin, when I untick "Active supplier" and
@@ -93,15 +121,18 @@ by and the currency. The same form serves Add supplier and Edit supplier.
       button shows it is working, then I am back on the Suppliers list with
       "Supplier saved", and the supplier is in the list with what I entered,
       also after I reload the page.
+- [x] Given I saved a supplier with its contacts, when I open it again with ✏,
+      also after a reload, then I see the same contacts with the same names,
+      roles, phones and emails.
 - [x] Given I changed nothing, when I click "Cancel", then I am back on the
       Suppliers list at once.
-- [x] Given I changed a field, when I click "Cancel", then I see "Discard
-      your changes?" with "Discard" and "Keep editing"; "Discard" takes me to
-      the list without saving, "Keep editing" closes the question and keeps
-      what I typed.
+- [x] Given I changed a field, a contact too, when I click "Cancel", then I
+      see "Discard your changes?" with "Discard" and "Keep editing"; "Discard"
+      takes me to the list without saving, "Keep editing" closes the question
+      and keeps what I typed.
 - [x] Given the window is 375 px wide, then the fields are one under another,
-      the day buttons wrap onto a second line if needed, and the page never
-      scrolls sideways.
+      each contact's fields too, the day buttons wrap onto a second line if
+      needed, and the page never scrolls sideways.
 
 ## Done when
 

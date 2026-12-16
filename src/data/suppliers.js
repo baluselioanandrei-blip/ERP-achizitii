@@ -31,7 +31,20 @@ export const orderByDays = [
   { value: 2, label: '2 days before' },
 ]
 
+export const contactRoles = ['Sales', 'Accounting', 'Delivery', 'Other']
+
+let lastContactId = 0
+// A contact's id only tells the rows apart (the :key of the list); it is
+// unique in this browser.
+const newContactId = () => `c${Date.now().toString(36)}-${++lastContactId}`
+
+// One person to talk to at a supplier, as a new row starts.
+export function emptyContact() {
+  return { id: newContactId(), name: '', role: 'Sales', phone: '', email: '' }
+}
+
 // Every field of a supplier, as a new one starts.
+// contacts: [{ id, name, role, phone, email }], at least one when saved.
 export function emptySupplier() {
   return {
     id: null,
@@ -43,7 +56,7 @@ export function emptySupplier() {
     county: '', // the county in Romania, the region elsewhere
     phone: '',
     email: '',
-    contactPerson: '',
+    contacts: [],
     category: '',
     deliveryDays: [],
     orderByTime: '',
@@ -111,11 +124,19 @@ const sample = rows.map(([id, name, taxId, category, phone, active, deliveryDays
     orderByTime: deliveryDays.length ? '14:00' : '',
   }
 })
+// One sales contact for each sample supplier, on the supplier's phone.
+const people = ['Ioana Pop', 'Andrei Muresan', 'Elena Stan', 'Radu Ilie', 'Maria Toma', 'Paul Dinu', 'Ana Marin', 'Victor Lazar']
+sample.forEach((s, i) => {
+  s.contacts = [{ id: `c-sample-${s.id}-1`, name: people[i % people.length], role: 'Sales', phone: s.phone, email: '' }]
+})
 // The supplier drawn in the mockup, with every field filled in.
 Object.assign(sample[0], {
   address: 'Str. Fabricii 12',
   email: 'office@lactate-ardeal.ro',
-  contactPerson: 'Ioana Pop',
+  contacts: [
+    { id: 'c-sample-1-1', name: 'Ioana Pop', role: 'Sales', phone: '0264 555 101', email: 'ioana@lactate-ardeal.ro' },
+    { id: 'c-sample-1-2', name: 'Mihai Rus', role: 'Delivery', phone: '0744 555 202', email: '' },
+  ],
 })
 
 const sampleById = Object.fromEntries(sample.map((s) => [s.id, s]))
@@ -123,8 +144,16 @@ const sampleById = Object.fromEntries(sample.map((s) => [s.id, s]))
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // A supplier saved by an older version of the app lacks the newer fields:
-// they come from the sample (same id), or are empty.
-const complete = (s) => ({ ...emptySupplier(), ...(sampleById[s.id] ?? {}), ...s })
+// they come from the sample (same id), or are empty. Its old single
+// "contactPerson" becomes its first contact.
+function complete(stored) {
+  const { contactPerson, ...s } = stored
+  const supplier = { ...emptySupplier(), ...(sampleById[s.id] ?? {}), ...s }
+  if (!stored.contacts && contactPerson && !sampleById[s.id]) {
+    supplier.contacts = [{ ...emptyContact(), name: contactPerson, role: 'Other', phone: s.phone ?? '', email: s.email ?? '' }]
+  }
+  return supplier
+}
 
 function readStored() {
   const saved = localStorage.getItem(STORAGE_KEY)
