@@ -15,6 +15,13 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-16: SupplyMe without a subtitle
+Decision: the subtitle "purchasing for hotels and restaurants" is removed
+from the sidebar logo, the mockups and AGENTS.md; the logo says only
+SupplyMe. Replaces the subtitle part of the entry below.
+Why: the owner's choice.
+Rejected: none recorded.
+
 ## 2026-12-16: the app is called SupplyMe
 Decision: the app is named SupplyMe, subtitle "purchasing for hotels and
 restaurants", in the sidebar logo, the browser tab title, the mockups

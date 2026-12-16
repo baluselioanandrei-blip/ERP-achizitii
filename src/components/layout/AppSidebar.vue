@@ -24,10 +24,7 @@ const emit = defineEmits(['close'])
   >
     <div class="mb-6 flex items-center gap-3 px-2">
       <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand text-lg font-bold text-white">S</span>
-      <span>
-        <span class="block text-xl leading-tight font-semibold text-gray-900">SupplyMe</span>
-        <span class="block text-xs leading-tight text-gray-600">purchasing for hotels and restaurants</span>
-      </span>
+      <span class="text-2xl font-semibold text-gray-900">SupplyMe</span>
     </div>
     <div v-for="(section, i) in sections" :key="i" class="mb-4">
       <p v-if="section.title" class="mb-1 px-2 text-xs font-semibold tracking-wide text-brand-dark uppercase">

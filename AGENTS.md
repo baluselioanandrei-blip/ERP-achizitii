@@ -1,8 +1,7 @@
 # SupplyMe
 
-Purchasing for hotels and restaurants: a web purchasing app for HoReCa
-(hotels, restaurants, bakeries, pastry shops), first for a hotel with a
-kitchen and a bar: suppliers and their products,
+A web purchasing app for HoReCa (hotels, restaurants, bakeries, pastry
+shops), first for a hotel with a kitchen and a bar: suppliers and their products,
 purchase requests with approval, purchase and standing orders, goods receipts,
 supplier invoices, inventory (stock, issue notes, staff meals, stock counts,
 waste & loss, equipment). No sales. SaaS: a business registers, its
