@@ -17,7 +17,10 @@ Update it at the end of a work session. Delete what is finished.
 - Next, due 2026-12-17: Login, Dashboard, Suppliers – list, Supplier – form,
   built in Vue, each with its route and its spec in docs/specs/; at least
   5 components with props and emits; publishing on GitHub Pages.
-- vue-router is not installed yet: ask the owner before the first page.
+- Login built (2026-12-16): /#/login, all spec lines checked. Components:
+  AppInput, AppButton, AppCheckbox, AppAlert, AuthLayout. /#/dashboard is a
+  temporary page with Log out; /#/forgot-password and /#/register say
+  "not built yet".
 
 ## Open questions
 
@@ -25,7 +28,6 @@ Update it at the end of a work session. Delete what is finished.
 - Test tools: not chosen (docs/testing.md). Owner decides.
 - Which role may see and do what, especially Inventory, Locations and
   Reports. Owner decides; write it in a spec.
-- The demo user's role (user@example.com in docs/specs/login.md).
 - VAT: the mockups show 19%; Romania has used 21% (and 11% for food) since
   August 2025. Owner decides what the app uses.
 

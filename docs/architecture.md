@@ -19,15 +19,15 @@ To be decided together with the backend.
 ## Data
 
 The application is multi-tenant: every record (users, locations, suppliers,
-products, documents, stock) belongs to exactly one company, and a user sees
-only the data of their own company.
+products, documents, stock) belongs to exactly one business, and a user sees
+only the data of their own business.
 
-Users join a company in two ways: registering it (the first user becomes its
+Users join a business in two ways: registering it (the first user becomes its
 Admin) or accepting an invitation sent by an Admin, which fixes their role.
 Roles: Requester, Approver, Purchasing, Accountant, Admin. What each role may
 do is still an open question (docs/state.md).
 
-A company has locations (for a hotel: Storeroom, Kitchen, Bar, Housekeeping,
+A business has locations (for a hotel: Storeroom, Kitchen, Bar, Housekeeping,
 Maintenance; the Admin adds more). Requests, orders and stock belong to a
 location. There is no sales part.
 

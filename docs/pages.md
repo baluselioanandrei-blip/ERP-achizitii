@@ -36,10 +36,10 @@ locations: Storeroom, Kitchen, Bar, Housekeeping, Maintenance.
 
 | # | Page | Contents |
 |---|---|---|
-| 1 | Login | Email, Password (show/hide), Remember me, Log in, error message, Forgot password? link, Create company account link |
-| 2 | Register company | Company name, Tax ID, Your name, Email, Password, Confirm password, Create account |
+| 1 | Login | Email, Password (show/hide), Remember me, Log in, error message, Forgot password? link, Create business account link |
+| 2 | Register business | Business name, Tax ID, Your name, Email, Password, Confirm password, Create account |
 | 3 | Forgot password | Email, Send reset link, Back to login |
-| 4 | Accept invitation | "Join Acme SRL as Approver", Name, Password, Confirm, Join company |
+| 4 | Accept invitation | "Join Acme SRL as Approver", Name, Password, Confirm, Join business |
 
 ### General
 

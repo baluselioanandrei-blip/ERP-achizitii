@@ -11,31 +11,31 @@ the work.** Folders and names are in docs/conventions.md ("Folders in src/").
 Copy this checklist into your reply and tick it as you go:
 
 - [ ] 1. Read the three sources: the page's row in docs/pages.md, its frame
-         in docs/mockups/ERP mockups.excalidraw (the file is JSON: search
-         for the frame name, e.g. "07 Suppliers – list", and read the texts
-         inside it) and its spec in docs/specs/.
-         No spec → stop and propose the write-spec skill.
+     in docs/mockups/ERP mockups.excalidraw (the file is JSON: search
+     for the frame name, e.g. "07 Suppliers – list", and read the texts
+     inside it) and its spec in docs/specs/.
+     No spec → stop and propose the write-spec skill.
 - [ ] 2. Write a short plan in your reply: the sections of the page, the
-         components (existing ones reused, new ones to make), the route,
-         and where each button and link leads (the mockup's links).
+     components (existing ones reused, new ones to make), the route,
+     and where each button and link leads (the mockup's links).
 - [ ] 3. Make each missing component with the new-component skill.
 - [ ] 4. Create the page in src/views/ (src/views/<area>/ for business
-         pages), e.g. src/views/purchasing/SuppliersListView.vue.
+     pages), e.g. src/views/purchasing/SuppliersListView.vue.
 - [ ] 5. Add its route and its link in the sidebar. No vue-router in
-         package.json yet → stop and ask before adding it (hard rule 3).
-         Pages 1–4 use the layout without sidebar; pages 5–31 the one with.
+     package.json yet → stop and ask before adding it (hard rule 3).
+     Pages 1–4 use the layout without sidebar; pages 5–35 the one with.
 - [ ] 6. Data: fake data from src/data/<name>.js, shaped as a real API
-         would return it, until there is a backend.
+     would return it, until there is a backend.
 - [ ] 7. States: loading, empty and error, as drawn in the mockups.
 - [ ] 8. Page type rules: a list page → read list-page.md in this folder;
-         a form page → read form-page.md. Follow them.
+     a form page → read form-page.md. Follow them.
 - [ ] 9. Check:
-         - `docker compose exec app yarn build` passes, bin/check is green;
-         - in the browser at 375 px and 1280 px;
-         - every Behavior line of the spec, tried by hand, ticked in the spec;
-         - every link goes where the mockup says.
+     - `docker compose exec app yarn build` passes, bin/check is green;
+     - in the browser at 375 px and 1280 px;
+     - every Behavior line of the spec, tried by hand, ticked in the spec;
+     - every link goes where the mockup says.
 - [ ] 10. Report: files created or changed, the route, components reused
-          and new, what was checked, what is left.
+      and new, what was checked, what is left.
 
 ## Stop and ask when
 

@@ -27,6 +27,9 @@ src/components/layout/     the frame of every page: AppSidebar, AppTopbar
 src/components/<area>/     pieces that know one business area:
                            purchasing/RequestItemsTable.vue
 src/data/                  fake data until there is a backend: suppliers.js
+src/composables/           shared logic and state: useAuth.js
+src/router/                the routes (hash history, for GitHub Pages)
+src/assets/                images imported by components
 ```
 
 - Component names: PascalCase, at least two words. Pages end in `View`.

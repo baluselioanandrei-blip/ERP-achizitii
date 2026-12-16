@@ -15,6 +15,13 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-16: "business" instead of "company"
+Decision: the app, the mockups and the docs say "business" where they said
+"company" (Register business, Create business account, Business name).
+Why: the owner's choice; it fits restaurants, bakeries and hotels better.
+Older entries below keep the word "company".
+Rejected: none recorded.
+
 ## 2026-12-16: purchasing only, for HoReCa
 Decision: Sales (customers, sales orders, customer invoices) is dropped; the
 app does purchasing and inventory for HoReCa businesses, starting with a hotel

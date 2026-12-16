@@ -4,7 +4,7 @@ A web purchasing ERP for HoReCa (hotels, restaurants, bakeries, pastry shops),
 first for a hotel with a kitchen and a bar: suppliers and their products,
 purchase requests with approval, purchase and standing orders, goods receipts,
 supplier invoices, inventory (stock, issue notes, staff meals, stock counts,
-waste & loss, equipment). No sales. SaaS: a company registers, its
+waste & loss, equipment). No sales. SaaS: a business registers, its
 Admin invites users with a role (Requester, Approver, Purchasing, Accountant,
 Admin). The UI is in English. Front end only so far (Vue 3, Vite, Tailwind);
 no backend yet.
