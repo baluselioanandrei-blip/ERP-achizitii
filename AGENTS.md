@@ -33,3 +33,4 @@ src/ Vue app · docs/ project memory, specs and mockups · .docker/ dev image ·
 - docs/mockups/: Excalidraw wireframes of every page
 - docs/specs/: the spec, before you build anything
 - docs/ai-log.md: the human's own AI log; read it, never edit it
+- .agents/skills/: procedures, one folder each; read the description at the top of each SKILL.md and follow the one that matches the task

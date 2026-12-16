@@ -15,6 +15,24 @@ All text shown in the application is in English.
 - Vue components: Composition API only, as in the rule in AGENTS.md.
 - Formatter and linter: not chosen yet.
 
+## Folders in src/
+
+```
+src/views/                 whole pages, one per route: LoginView.vue,
+  <area>/                  purchasing/SuppliersListView.vue …
+src/components/ui/         generic pieces, no business logic, `App` prefix
+                           for basic controls: AppButton, AppInput,
+                           DataTable, StatusBadge
+src/components/layout/     the frame of every page: AppSidebar, AppTopbar
+src/components/<area>/     pieces that know one business area:
+                           purchasing/RequestItemsTable.vue
+src/data/                  fake data until there is a backend: suppliers.js
+```
+
+- Component names: PascalCase, at least two words. Pages end in `View`.
+- Every component starts with a comment listing its props, emits and slots.
+- Areas: purchasing, sales, admin.
+
 ## Branches
 
 Work is committed directly to main. Keep main working: do not commit code
