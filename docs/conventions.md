@@ -30,11 +30,12 @@ src/data/                  fake data until there is a backend: suppliers.js
 src/composables/           shared logic and state: useAuth.js
 src/router/                the routes (hash history, for GitHub Pages)
 src/assets/                images imported by components
+src/utils/                 formatting shared by every page: money, dates
 ```
 
 - Component names: PascalCase, at least two words. Pages end in `View`.
 - Every component starts with a comment listing its props, emits and slots.
-- Areas: purchasing, inventory, admin.
+- Areas: dashboard, purchasing, inventory, admin.
 
 ## Branches
 

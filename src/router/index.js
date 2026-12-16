@@ -2,27 +2,46 @@
 // so a reload of /login without the hash would answer 404.
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { useAuth } from '../composables/useAuth.js'
+import { menu } from './menu.js'
 import LoginView from '../views/LoginView.vue'
+import AppLayout from '../components/layout/AppLayout.vue'
+
+const NotBuilt = () => import('../views/NotBuiltView.vue')
+
+// A page with a route but no view yet, shown inside the app frame.
+const notBuilt = (path, title) => ({ path, component: NotBuilt, props: { title, inApp: true }, meta: { title } })
+
+const built = ['/dashboard']
+const placeholders = [
+  ...menu.flatMap((s) => s.items).filter((i) => !built.includes(i.to)).map((i) => notBuilt(i.to, i.label)),
+  notBuilt('/purchase-requests/:id', 'Purchase request'),
+  notBuilt('/goods-receipts/new', 'New goods receipt'),
+  notBuilt('/profile', 'My profile'),
+]
 
 const routes = [
-  { path: '/', redirect: () => (useAuth().currentUser.value ? '/dashboard' : '/login') },
   { path: '/login', component: LoginView, meta: { title: 'Log in' } },
   {
-    path: '/dashboard',
-    component: () => import('../views/DashboardView.vue'),
-    meta: { title: 'Dashboard', requiresAuth: true },
-  },
-  {
     path: '/forgot-password',
-    component: () => import('../views/NotBuiltView.vue'),
+    component: NotBuilt,
     props: { title: 'Forgot password' },
     meta: { title: 'Forgot password' },
   },
   {
     path: '/register',
-    component: () => import('../views/NotBuiltView.vue'),
+    component: NotBuilt,
     props: { title: 'Register business' },
     meta: { title: 'Register business' },
+  },
+  {
+    path: '/',
+    component: AppLayout,
+    meta: { requiresAuth: true },
+    children: [
+      { path: '', redirect: '/dashboard' },
+      { path: 'dashboard', component: () => import('../views/DashboardView.vue'), meta: { title: 'Dashboard' } },
+      ...placeholders,
+    ],
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
@@ -30,7 +49,7 @@ const routes = [
 const router = createRouter({ history: createWebHashHistory(), routes })
 
 router.beforeEach((to) => {
-  if (to.meta.requiresAuth && !useAuth().currentUser.value) return '/login'
+  if (to.matched.some((r) => r.meta.requiresAuth) && !useAuth().currentUser.value) return '/login'
 })
 
 router.afterEach((to) => {

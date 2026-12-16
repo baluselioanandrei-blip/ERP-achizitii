@@ -24,8 +24,11 @@ only the data of their own business.
 
 Users join a business in two ways: registering it (the first user becomes its
 Admin) or accepting an invitation sent by an Admin, which fixes their role.
-Roles: Requester, Approver, Purchasing, Accountant, Admin. What each role may
-do is still an open question (docs/state.md).
+Roles (decided 2026-12-16): Admin has every role and may change anything;
+Requester asks for things to be bought and cannot approve; Approver approves
+or rejects requests; Purchasing talks to the suppliers and places the orders;
+Accountant checks the stock, oversees losses and reports, and does not
+request, approve or purchase. Page-by-page details go in the specs.
 
 A business has locations (for a hotel: Storeroom, Kitchen, Bar, Housekeeping,
 Maintenance; the Admin adds more). Requests, orders and stock belong to a
@@ -56,14 +59,23 @@ Where the data is stored is decided with the backend.
 - Every product has a unit (kg, l, piece, box, crate) and a pack size; orders
   pick products from the supplier's catalog.
 - Each location has a monthly budget. Its approval limit is suggested as 5% of
-  the budget; a limit outside 2–10% shows a warning but can be saved. Requests
-  under the limit skip approval. Spending over the budget shows a warning on
-  the Dashboard and on the order form.
+  the budget; a limit outside 2–10% shows a warning but can be saved.
+- A purchase request is compared with its location's limit by its estimated
+  total (the total on the request form). Under the limit it is Approved at
+  once; above it, it waits for an Approver.
+- Requests made by the Admin skip approval, whatever their total.
+- When the location has already spent its whole monthly budget, every new
+  request waits for an Approver, even one under the limit.
+- Spending over the budget only warns (orange from 80%, red over 100%, on the
+  Dashboard and on the order form); it never blocks an order.
+- Auto standing orders never need approval; Manual ones become a draft order
+  that Purchasing checks.
 - Staff meals: the Admin sets 0, 1 or 2 meals a day for each employee; the
   Accountant records the meals and the products used; they count as
   consumption, never as missing.
-- Currencies: RON, EUR, USD per supplier and invoice; reports convert with
-  exchange rates typed by the Admin (automatic rates need a backend).
+- Currencies: any currency can be chosen for showing amounts (the app may be
+  used outside Romania); until there is a backend, amounts are converted with
+  fixed standard rates (live rates need a backend).
 - Lot and expiry are recorded for food only.
 
 ## What does not belong here
