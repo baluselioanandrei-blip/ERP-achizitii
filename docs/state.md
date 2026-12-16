@@ -9,21 +9,21 @@ Update it at the end of a work session. Delete what is finished.
 
 - 2026-12-16: Sales dropped, the app is purchasing for HoReCa (a hotel first).
   Mockups redrawn: 35 pages (docs/pages.md); rules in docs/architecture.md.
-- Specs: login.md and dashboard.md (drafts, both built).
-- Vite, Tailwind, Bootstrap Icons and Vue 3 are set up; src/App.vue is only
-  a test page.
 - Skills in .agents/skills/: deploy-pages, new-component, build-page,
   write-spec, session-end, commit. Folder layout in docs/conventions.md.
-- Next, due 2026-12-17: Login, Dashboard, Suppliers – list, Supplier – form,
-  built in Vue, each with its route and its spec in docs/specs/; at least
-  5 components with props and emits; publishing on GitHub Pages.
-- Login built (2026-12-16): /#/login, all spec lines checked. Components:
-  AppInput, AppButton, AppCheckbox, AppAlert, AuthLayout.
-- Dashboard built (2026-12-16): /#/dashboard, all spec lines checked. New:
-  AppLayout, AppSidebar, AppTopbar, StatCard, StatusBadge, AppSelect,
-  AppMultiSelect, LoadingSpinner, SpendBudgetChart, WaitingForYou; fake data
-  in src/data/. Every other sidebar page has a route that says "not built yet".
-- Next for 2026-12-17: specs and pages for Suppliers – list, Supplier – form.
+- Built, each with its route and draft spec in docs/specs/: Login
+  (/#/login), Dashboard (/#/dashboard), Suppliers – list (/#/suppliers),
+  Supplier – form (/#/suppliers/new, /#/suppliers/<id>/edit). Fake data in
+  src/data/; every other sidebar page says "not built yet". 23 components
+  in src/components/.
+- Supplier – form now has a Contacts list (SupplierContactRow) in place of
+  one contact person.
+- Live on GitHub Pages since 2026-12-17:
+  https://baluselioanandrei-blip.github.io/ERP-achizitii/ (deploy-pages).
+- To check: the Contacts lines of supplier-form.md were not tried by hand
+  on the live site. One line waits for a Purchasing demo account ("Active
+  supplier" locked for Purchasing).
+- Next: not set; the owner picks the next page from docs/pages.md.
 
 ## Open questions
 
