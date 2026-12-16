@@ -1,6 +1,8 @@
-// The business's suppliers, until there is a backend (docs/specs/suppliers-list.md).
-// They are kept in this browser's localStorage, filled with the sample list
-// below the first time; the Supplier form will change them there.
+// The business's suppliers, until there is a backend (docs/specs/suppliers-list.md,
+// docs/specs/supplier-form.md). They are kept in this browser's localStorage,
+// filled with the sample list below the first time; the Supplier form changes
+// them there.
+import { HOME_COUNTRY } from './places.js'
 
 const STORAGE_KEY = 'supplyme.suppliers'
 
@@ -18,40 +20,121 @@ export const supplierCategories = [
   'Kitchen & bar equipment',
 ]
 
-const sample = [
-  { id: 1, name: 'Lactate Ardeal SRL', taxId: 'RO12345678', category: 'Dairy', phone: '0264 555 101', active: true },
-  { id: 2, name: 'Carne Bihor SRL', taxId: 'RO23456789', category: 'Meat & fish', phone: '0259 555 202', active: true },
-  { id: 3, name: 'Legume Proaspete SRL', taxId: 'RO34567890', category: 'Fruit & vegetables', phone: '0256 555 303', active: true },
-  { id: 4, name: 'CleanPro SRL', taxId: 'RO45678901', category: 'Cleaning', phone: '0257 555 404', active: false },
-  { id: 5, name: 'Panifcom Vest SRL', taxId: 'RO56789012', category: 'Bakery & pastry supplies', phone: '021 555 505', active: true },
-  { id: 6, name: 'Mobila Vest SRL', taxId: 'RO67890123', category: 'Furniture', phone: '0259 555 606', active: true },
-  { id: 7, name: 'Frigo Service SRL', taxId: 'RO78901234', category: 'Kitchen & bar equipment', phone: '0232 555 707', active: false },
-  { id: 8, name: 'Bauturi Premium SA', taxId: 'RO89012345', category: 'Drinks', phone: '0268 555 808', active: true },
-  { id: 9, name: 'Textile Hotel SRL', taxId: 'RO90123456', category: 'Linen & textiles', phone: '0265 555 909', active: true },
-  { id: 10, name: 'Peste Delta SRL', taxId: 'RO11223344', category: 'Meat & fish', phone: '0240 555 110', active: true },
-  { id: 11, name: 'Ferma Somes SRL', taxId: 'RO22334455', category: 'Dairy', phone: '0264 555 211', active: true },
-  { id: 12, name: 'Livada Mures SRL', taxId: 'RO33445566', category: 'Fruit & vegetables', phone: '0265 555 312', active: true },
-  { id: 13, name: 'Patiserie Gourmet SRL', taxId: 'RO44556677', category: 'Bakery & pastry supplies', phone: '0259 555 413', active: true },
-  { id: 14, name: 'Cereale Banat SRL', taxId: 'RO55667788', category: 'Dry goods', phone: '0256 555 514', active: true },
-  { id: 15, name: 'Condimente Orient SRL', taxId: 'RO66778899', category: 'Dry goods', phone: '021 555 615', active: false },
-  { id: 16, name: 'Vinuri Crisana SRL', taxId: 'RO77889900', category: 'Drinks', phone: '0259 555 716', active: true },
-  { id: 17, name: 'Cafea Expres SRL', taxId: 'RO88990011', category: 'Drinks', phone: '0264 555 817', active: true },
-  { id: 18, name: 'Detergenti Pro SRL', taxId: 'RO99001122', category: 'Cleaning', phone: '0257 555 918', active: true },
-  { id: 19, name: 'Lenjerii Somnul SRL', taxId: 'RO10293847', category: 'Linen & textiles', phone: '0231 555 119', active: false },
-  { id: 20, name: 'Design Interior SRL', taxId: 'RO56473829', category: 'Furniture', phone: '021 555 220', active: true },
-  { id: 21, name: 'HoReCa Utilaje SRL', taxId: 'RO19283746', category: 'Kitchen & bar equipment', phone: '0268 555 321', active: true },
-  { id: 22, name: 'Bar Tools SRL', taxId: 'RO91827364', category: 'Kitchen & bar equipment', phone: '0256 555 422', active: true },
-  { id: 23, name: 'Mezeluri Traditionale SRL', taxId: 'RO82736455', category: 'Meat & fish', phone: '0259 555 523', active: true },
-  { id: 24, name: 'Ape Minerale Carpati SA', taxId: 'RO73645546', category: 'Drinks', phone: '0266 555 624', active: true },
+export const supplierCurrencies = ['RON', 'EUR', 'USD']
+
+export const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+// "Order by 14:00, the day before": how many days before the delivery.
+export const orderByDays = [
+  { value: 0, label: 'the same day' },
+  { value: 1, label: 'the day before' },
+  { value: 2, label: '2 days before' },
 ]
+
+// Every field of a supplier, as a new one starts.
+export function emptySupplier() {
+  return {
+    id: null,
+    name: '',
+    taxId: '',
+    address: '',
+    country: HOME_COUNTRY,
+    city: '',
+    county: '', // the county in Romania, the region elsewhere
+    phone: '',
+    email: '',
+    contactPerson: '',
+    category: '',
+    deliveryDays: [],
+    orderByTime: '',
+    orderByDaysBefore: 1,
+    currency: 'RON',
+    active: true,
+  }
+}
+
+// City and county of the sample suppliers, from their phone's area code.
+const places = {
+  '0264': ['Cluj-Napoca', 'Cluj'],
+  '0259': ['Oradea', 'Bihor'],
+  '0256': ['Timișoara', 'Timiș'],
+  '0257': ['Arad', 'Arad'],
+  '021': ['București', 'București'],
+  '0232': ['Iași', 'Iași'],
+  '0268': ['Brașov', 'Brașov'],
+  '0265': ['Târgu Mureș', 'Mureș'],
+  '0240': ['Tulcea', 'Tulcea'],
+  '0231': ['Botoșani', 'Botoșani'],
+  '0266': ['Miercurea Ciuc', 'Harghita'],
+}
+
+const rows = [
+  [1, 'Lactate Ardeal SRL', 'RO12345678', 'Dairy', '0264 555 101', true, ['Mon', 'Thu']],
+  [2, 'Carne Bihor SRL', 'RO23456789', 'Meat & fish', '0259 555 202', true, ['Tue', 'Fri']],
+  [3, 'Legume Proaspete SRL', 'RO34567890', 'Fruit & vegetables', '0256 555 303', true, ['Mon', 'Wed', 'Fri']],
+  [4, 'CleanPro SRL', 'RO45678901', 'Cleaning', '0257 555 404', false, []],
+  [5, 'Panifcom Vest SRL', 'RO56789012', 'Bakery & pastry supplies', '021 555 505', true, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']],
+  [6, 'Mobila Vest SRL', 'RO67890123', 'Furniture', '0259 555 606', true, []],
+  [7, 'Frigo Service SRL', 'RO78901234', 'Kitchen & bar equipment', '0232 555 707', false, []],
+  [8, 'Bauturi Premium SA', 'RO89012345', 'Drinks', '0268 555 808', true, ['Wed']],
+  [9, 'Textile Hotel SRL', 'RO90123456', 'Linen & textiles', '0265 555 909', true, ['Mon']],
+  [10, 'Peste Delta SRL', 'RO11223344', 'Meat & fish', '0240 555 110', true, ['Thu']],
+  [11, 'Ferma Somes SRL', 'RO22334455', 'Dairy', '0264 555 211', true, ['Tue', 'Fri']],
+  [12, 'Livada Mures SRL', 'RO33445566', 'Fruit & vegetables', '0265 555 312', true, ['Tue', 'Sat']],
+  [13, 'Patiserie Gourmet SRL', 'RO44556677', 'Bakery & pastry supplies', '0259 555 413', true, ['Wed', 'Sat']],
+  [14, 'Cereale Banat SRL', 'RO55667788', 'Dry goods', '0256 555 514', true, ['Mon']],
+  [15, 'Condimente Orient SRL', 'RO66778899', 'Dry goods', '021 555 615', false, []],
+  [16, 'Vinuri Crisana SRL', 'RO77889900', 'Drinks', '0259 555 716', true, ['Thu']],
+  [17, 'Cafea Expres SRL', 'RO88990011', 'Drinks', '0264 555 817', true, ['Mon']],
+  [18, 'Detergenti Pro SRL', 'RO99001122', 'Cleaning', '0257 555 918', true, ['Wed']],
+  [19, 'Lenjerii Somnul SRL', 'RO10293847', 'Linen & textiles', '0231 555 119', false, []],
+  [20, 'Design Interior SRL', 'RO56473829', 'Furniture', '021 555 220', true, []],
+  [21, 'HoReCa Utilaje SRL', 'RO19283746', 'Kitchen & bar equipment', '0268 555 321', true, []],
+  [22, 'Bar Tools SRL', 'RO91827364', 'Kitchen & bar equipment', '0256 555 422', true, []],
+  [23, 'Mezeluri Traditionale SRL', 'RO82736455', 'Meat & fish', '0259 555 523', true, ['Mon', 'Thu']],
+  [24, 'Ape Minerale Carpati SA', 'RO73645546', 'Drinks', '0266 555 624', true, ['Tue']],
+]
+
+const sample = rows.map(([id, name, taxId, category, phone, active, deliveryDays]) => {
+  const [city, county] = places[phone.split(' ')[0]]
+  return {
+    ...emptySupplier(),
+    id,
+    name,
+    taxId,
+    category,
+    phone,
+    active,
+    city,
+    county,
+    deliveryDays,
+    orderByTime: deliveryDays.length ? '14:00' : '',
+  }
+})
+// The supplier drawn in the mockup, with every field filled in.
+Object.assign(sample[0], {
+  address: 'Str. Fabricii 12',
+  email: 'office@lactate-ardeal.ro',
+  contactPerson: 'Ioana Pop',
+})
+
+const sampleById = Object.fromEntries(sample.map((s) => [s.id, s]))
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+// A supplier saved by an older version of the app lacks the newer fields:
+// they come from the sample (same id), or are empty.
+const complete = (s) => ({ ...emptySupplier(), ...(sampleById[s.id] ?? {}), ...s })
+
 function readStored() {
   const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved) return JSON.parse(saved)
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(sample))
-  return sample
+  if (saved) return JSON.parse(saved).map(complete)
+  writeStored(sample)
+  return sample.map((s) => ({ ...s }))
+}
+
+function writeStored(suppliers) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(suppliers))
 }
 
 // Stands in for the API call that lists the suppliers.
@@ -62,4 +145,17 @@ export async function fetchSuppliers({ fail = false, empty = false } = {}) {
   if (fail) throw new Error('Could not load the suppliers')
   if (empty) return []
   return readStored()
+}
+
+// Saves a new supplier (id null: it gets the next id) or replaces an existing one.
+export async function saveSupplier(supplier) {
+  await wait(500)
+  const suppliers = readStored()
+  if (supplier.id == null) {
+    const saved = { ...supplier, id: Math.max(0, ...suppliers.map((s) => s.id)) + 1 }
+    writeStored([...suppliers, saved])
+    return saved
+  }
+  writeStored(suppliers.map((s) => (s.id === supplier.id ? supplier : s)))
+  return supplier
 }

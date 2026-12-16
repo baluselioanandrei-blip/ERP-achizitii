@@ -7,12 +7,18 @@
   Slots: none
 -->
 <script setup>
+import { useRoute } from 'vue-router'
+
 defineProps({
   sections: { type: Array, required: true },
   open: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['close'])
+const route = useRoute()
+
+// A link stays highlighted on the pages under it: Suppliers on /suppliers/new.
+const isCurrent = (to) => route.path === to || route.path.startsWith(`${to}/`)
 </script>
 
 <template>
@@ -35,7 +41,8 @@ const emit = defineEmits(['close'])
           <RouterLink
             :to="item.to"
             class="flex items-center gap-3 rounded-lg border border-transparent px-2 py-1.5 text-gray-800 hover:bg-brand-light/50 focus-visible:outline-2 focus-visible:outline-brand"
-            active-class="!border-brand bg-brand-light font-medium"
+            :class="{ '!border-brand bg-brand-light font-medium': isCurrent(item.to) }"
+            :aria-current="isCurrent(item.to) ? 'page' : undefined"
             @click="emit('close')"
           >
             <i class="bi" :class="item.icon" aria-hidden="true"></i>

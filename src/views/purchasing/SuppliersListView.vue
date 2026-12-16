@@ -15,11 +15,13 @@ import AppPagination from '../../components/ui/AppPagination.vue'
 import EmptyState from '../../components/ui/EmptyState.vue'
 import { fetchSuppliers, supplierCategories } from '../../data/suppliers.js'
 import { useAuth } from '../../composables/useAuth.js'
+import { useFlash } from '../../composables/useFlash.js'
 
 const PAGE_SIZE = 8
 
 const route = useRoute()
 const { currentUser } = useAuth()
+const saved = ref(useFlash().take()) // "Supplier saved", after the Supplier form
 // Only the Admin and Purchasing add and edit suppliers (spec, Behavior).
 const canEdit = computed(() => ['Admin', 'Purchasing'].includes(currentUser.value.role))
 
@@ -95,6 +97,8 @@ const columns = computed(() => [
         <i class="bi bi-plus-lg" aria-hidden="true"></i> Add supplier
       </AppButton>
     </header>
+
+    <AppAlert v-if="saved" variant="success">{{ saved }}</AppAlert>
 
     <div class="flex flex-col gap-3 md:flex-row md:items-end">
       <AppInput

@@ -67,7 +67,7 @@ editing a supplier from here.
       supplier; when I click ✏ on a row, then I go to the Supplier form for
       that supplier.
 - [x] When I click a supplier's name, then I go to that supplier's details.
-- [ ] Given a supplier was marked Inactive in the Supplier form, when I come
+- [x] Given a supplier was marked Inactive in the Supplier form, when I come
       back to the list or reload the page, then it still shows Inactive.
 - [x] Given the window is 375 px wide, then the search, the filters and the
       button are one under another, the table scrolls left–right inside its
@@ -75,4 +75,4 @@ editing a supplier from here.
 
 ## Done when
 
-- [ ] every behavior line has been checked
+- [x] every behavior line has been checked

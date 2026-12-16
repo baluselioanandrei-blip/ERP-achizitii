@@ -7,6 +7,7 @@ import LoginView from '../views/LoginView.vue'
 import AppLayout from '../components/layout/AppLayout.vue'
 
 const NotBuilt = () => import('../views/NotBuiltView.vue')
+const SupplierForm = () => import('../views/purchasing/SupplierFormView.vue')
 
 // A page with a route but no view yet, shown inside the app frame.
 const notBuilt = (path, title) => ({ path, component: NotBuilt, props: { title, inApp: true }, meta: { title } })
@@ -14,9 +15,7 @@ const notBuilt = (path, title) => ({ path, component: NotBuilt, props: { title, 
 const built = ['/dashboard', '/suppliers']
 const placeholders = [
   ...menu.flatMap((s) => s.items).filter((i) => !built.includes(i.to)).map((i) => notBuilt(i.to, i.label)),
-  notBuilt('/suppliers/new', 'Add supplier'),
   notBuilt('/suppliers/:id', 'Supplier'),
-  notBuilt('/suppliers/:id/edit', 'Edit supplier'),
   notBuilt('/purchase-requests/:id', 'Purchase request'),
   notBuilt('/goods-receipts/new', 'New goods receipt'),
   notBuilt('/profile', 'My profile'),
@@ -48,6 +47,8 @@ const routes = [
         component: () => import('../views/purchasing/SuppliersListView.vue'),
         meta: { title: 'Suppliers' },
       },
+      { path: 'suppliers/new', component: SupplierForm, meta: { title: 'Add supplier' } },
+      { path: 'suppliers/:id(\\d+)/edit', component: SupplierForm, meta: { title: 'Edit supplier' } },
       ...placeholders,
     ],
   },
