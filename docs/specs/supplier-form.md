@@ -1,6 +1,6 @@
 # Supplier – form
 
-Status: draft · Owner: Andrei
+Status: approved · Owner: Andrei
 
 ## Goal
 
@@ -27,6 +27,7 @@ time to order by and the currency. The same form serves Add supplier and Edit su
 ## Behavior
 
 ### Opening the form
+
 - [x] Given I logged in as the Admin, when I click "+ Add supplier" on the
       Suppliers list, then I see /suppliers/new with the title "Add supplier",
       the path "Suppliers / Add supplier" and empty fields.
@@ -44,8 +45,9 @@ time to order by and the currency. The same form serves Add supplier and Edit su
       or edit suppliers" and a link back to the Suppliers list, and no form.
 
 ### Fields
+
 - [x] Given the form, then Name, Tax ID (CUI), City, Category, Currency and
-      Contacts are marked with * and "* Required fields" is shown under the
+      Contacts are marked with \* and "\* Required fields" is shown under the
       form.
 - [x] Given Country is Romania, then I see County as a list of the 41
       counties and București; when I choose another country, then County is
@@ -60,6 +62,7 @@ time to order by and the currency. The same form serves Add supplier and Edit su
       same day", "the day before" or "2 days before"; both may stay empty.
 
 ### Contacts
+
 - [x] Given the form, then there is no single "Contact person" field but a
       Contacts list; each row has Name, Role, Phone, Email and a trash button.
 - [x] Given a contact row, then Role is a list of Sales, Accounting, Delivery
@@ -76,6 +79,7 @@ time to order by and the currency. The same form serves Add supplier and Edit su
       they were saved.
 
 ### Checking what I typed
+
 - [x] When I leave a required field empty and move to the next one, then I
       see under it "<Field> is required" in red.
 - [x] Given Country is Romania, when I enter a tax ID that is not 2–10 digits,
@@ -109,6 +113,7 @@ time to order by and the currency. The same form serves Add supplier and Edit su
       goes to the first one, and nothing is saved.
 
 ### Active
+
 - [x] Given I logged in as the Admin, when I untick "Active supplier" and
       save, then the supplier shows Inactive in the Suppliers list, also after
       I reload the page; no confirmation is asked.
@@ -117,6 +122,7 @@ time to order by and the currency. The same form serves Add supplier and Edit su
       inactive" (needs a Purchasing demo account, see Out of scope).
 
 ### Saving and leaving
+
 - [x] Given every field is right, when I click "Save supplier", then the
       button shows it is working, then I am back on the Suppliers list with
       "Supplier saved", and the supplier is in the list with what I entered,

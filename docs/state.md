@@ -20,9 +20,9 @@ Update it at the end of a work session. Delete what is finished.
   one contact person.
 - Live on GitHub Pages since 2026-12-17:
   https://baluselioanandrei-blip.github.io/ERP-achizitii/ (deploy-pages).
-- To check: the Contacts lines of supplier-form.md were not tried by hand
-  on the live site. One line waits for a Purchasing demo account ("Active
-  supplier" locked for Purchasing).
+- Checked on the live site on 2026-12-17 (headless Chrome, 1280 and 375
+  px): every Behavior line of suppliers-list.md and supplier-form.md,
+  Contacts included, except the one that needs a Purchasing account.
 - Next: not set; the owner picks the next page from docs/pages.md.
 
 ## Open questions
@@ -33,6 +33,11 @@ Update it at the end of a work session. Delete what is finished.
   go in each spec.
 - VAT: the mockups show 19%; Romania has used 21% (and 11% for food) since
   August 2025. Owner decides what the app uses.
+- A Purchasing demo account (e.g. purchasing@example.com): needed to try
+  "Active supplier" locked for Purchasing; it widens the exception in hard
+  rule 4, so the owner decides.
+- Deactivating a supplier: for now only the Admin unticks Active. "Purchasing
+  asks, the Admin approves" is for later; the owner will come back to it.
 
 ## Rejected proposals
 

@@ -1,6 +1,6 @@
 # Login
 
-Status: draft · Owner: Andrei
+Status: approved · Owner: Andrei
 
 ## Goal
 
@@ -15,7 +15,7 @@ to reach the Dashboard. The page is the same for all roles.
   change them later. Their passwords are public and protect nothing:
   - `admin@example.com` / `admin1234`, role Admin
   - `user@example.com` / `user1234`, role Requester
-- The Forgot password and Register business pages: the links lead to their
+- The Forgot password and Register your business pages: the links lead to their
   addresses (/forgot-password, /register), but those pages are specified and
   built separately.
 - The Dashboard itself: this spec stops when the Dashboard address opens.

@@ -1,6 +1,6 @@
 # Dashboard
 
-Status: draft · Owner: Andrei
+Status: approved · Owner: Andrei
 
 ## Goal
 
