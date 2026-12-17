@@ -15,6 +15,19 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-17: deactivate a supplier instead of deleting it
+
+Decision: a supplier cannot be deleted; the Admin marks it inactive in the
+Supplier form, and it stays in the Suppliers list with the Inactive status.
+A supplier's contacts can be removed one by one.
+Why: a supplier has purchase orders, goods receipts and invoices; deleting
+it would break that history. An inactive supplier keeps its history and
+can be made active again. Cost: the list keeps suppliers that are no longer
+used (the Status filter hides them).
+Rejected: a delete button with a confirmation (it loses the history);
+deleting only suppliers with no orders (two rules to explain, and the app
+has no orders yet to check against).
+
 ## 2026-12-16: SupplyMe without a subtitle
 
 Decision: the subtitle "purchasing for hotels and restaurants" is removed
@@ -85,16 +98,3 @@ Decision: a company registers, its Admin invites users with one of five
 roles (Requester, Approver, Purchasing, Accountant, Admin); the UI is in English.
 Why: the product goal; costs multi-tenant data separation in every feature.
 Rejected: none recorded.
-
-## 2026-12-17: deactivate a supplier instead of deleting it
-
-Decision: a supplier cannot be deleted; the Admin marks it inactive in the
-Supplier form, and it stays in the Suppliers list with the Inactive status.
-A supplier's contacts can be removed one by one.
-Why: a supplier has purchase orders, goods receipts and invoices; deleting
-it would break that history. An inactive supplier keeps its history and
-can be made active again. Cost: the list keeps suppliers that are no longer
-used (the Status filter hides them).
-Rejected: a delete button with a confirmation (it loses the history);
-deleting only suppliers with no orders (two rules to explain, and the app
-has no orders yet to check against).
